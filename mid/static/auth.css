@@ -1,0 +1,134 @@
+/* -------------------------
+   LOGIN PAGE THEME (UPDATED)
+-------------------------- */
+
+body {
+    background: linear-gradient(135deg, #FBFEF9, #FBFEF9);
+    font-family: "Segoe UI", Arial, sans-serif;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    height: 100vh;
+    margin: 0;
+}
+
+.login-container {
+    background: white;
+    width: 360px;
+    padding: 30px;
+    border-radius: 16px;
+    box-shadow: 0 8px 30px rgba(0,0,0,0.12);
+    text-align: center;
+    animation: fadeIn 0.6s ease-out;
+    border-top: 6px solid #A63446; /* Cherry Rose accent */
+}
+
+@keyframes fadeIn {
+    from { opacity: 0; transform: translateY(25px); }
+    to { opacity: 1; transform: translateY(0); }
+}
+
+.login-container h2 {
+    margin-bottom: 20px;
+    color: #0C6291; /* Baltic Blue */
+    font-weight: 600;
+}
+
+.error {
+    color: #A63446; /* Cherry Rose */
+    margin-bottom: 10px;
+    font-size: 14px;
+}
+
+input {
+    width: 100%;
+    padding: 12px;
+    margin: 10px 0;
+    font-size: 15px;
+    border-radius: 8px;
+    border: 1px solid #cdd5e0;
+    transition: 0.2s;
+    background: #FBFEF9;
+}
+
+input:focus {
+    outline: none;
+    border-color: #0C6291; /* Baltic Blue */
+    box-shadow: 0 0 0 3px rgba(12,98,145,0.2);
+}
+
+button {
+    width: 100%;
+    padding: 12px;
+    margin-top: 10px;
+    background: #0C6291; /* Baltic Blue */
+    border: none;
+    color: white;
+    font-size: 16px;
+    font-weight: 500;
+    border-radius: 8px;
+    cursor: pointer;
+    transition: 0.2s;
+}
+
+button:hover {
+    background: #084d6c; /* darker Baltic Blue */
+}
+
+.divider {
+    margin: 18px 0;
+    color: #7E1946; /* Dark Raspberry */
+    font-size: 13px;
+}
+
+.guest-btn {
+    display: block;
+    background: #A63446; /* Cherry Rose */
+    padding: 12px;
+    border-radius: 8px;
+    text-decoration: none;
+    color: white;
+    font-size: 15px;
+    transition: 0.2s;
+    font-weight: 500;
+}
+
+.guest-btn:hover {
+    background: #7E1946; /* Dark Raspberry */
+}
+
+.register-link {
+    display: block;
+    margin-top: 12px;
+    font-size: 15px;
+    text-decoration: none;
+    color: #0C6291; /* Baltic Blue */
+    font-weight: 500;
+}
+
+.register-link:hover {
+    text-decoration: underline;
+}
+
+/* (Sidebar list styles preserved; unchanged behavior) */
+.chat-item {
+    display: flex;
+    justify-content: space-between;
+    padding: 8px;
+    cursor: pointer;
+}
+
+.chat-item .delete-chat {
+    opacity: 0.5;
+    cursor: pointer;
+    margin-left: 10px;
+}
+
+.chat-item:hover .delete-chat {
+    opacity: 1;
+}
+
+.chat-item.active {
+    background: #eaeaea;
+    font-weight: bold;
+}

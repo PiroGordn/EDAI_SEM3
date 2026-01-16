@@ -1,0 +1,34 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <meta charset="UTF-8">
+    <title>Login</title>
+    <link rel="stylesheet" href="/static/auth.css">
+</head>
+
+<body>
+
+<div class="login-container">
+
+    <h2>Resume Analyzer Login</h2>
+
+    {% if error %}
+        <p class="error">{{ error }}</p>
+    {% endif %}
+
+    <form method="POST" action="/login">
+        <input type="text" name="username" placeholder="Username" required>
+        <input type="password" name="password" placeholder="Password" required>
+        <button type="submit">Login</button>
+    </form>
+
+    <a class="register-link" href="/register">Create a new account</a>
+
+    <div class="divider">OR</div>
+
+    <a class="guest-btn" href="/dashboard?guest=1">Continue without login</a>
+
+</div>
+
+</body>
+</html>

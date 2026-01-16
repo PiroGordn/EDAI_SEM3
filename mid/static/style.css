@@ -1,0 +1,269 @@
+* {
+    box-sizing: border-box;
+}
+
+body {
+    margin: 0;
+    font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+    background: #0f172a;
+    color: #f9fafb;
+}
+
+.app-root {
+    display: flex;
+    height: 100vh;
+    overflow: hidden;
+}
+
+/* Sidebar */
+
+.sidebar {
+    background: #020617;
+    color: #e5e7eb;
+    width: 260px;
+    max-width: 80vw;
+    border-right: 1px solid #1f2937;
+    display: flex;
+    flex-direction: column;
+    padding: 12px;
+    position: relative;
+    transition: transform 0.2s ease-in-out;
+    z-index: 10;
+}
+
+.sidebar-header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    margin-bottom: 12px;
+}
+
+.sidebar-title {
+    font-weight: 600;
+    font-size: 16px;
+}
+
+.chat-list {
+    flex: 1;
+    overflow-y: auto;
+    padding-right: 4px;
+}
+
+.chat-item {
+    padding: 10px 8px;
+    margin-bottom: 6px;
+    border-radius: 6px;
+    background: #020617;
+    border: 1px solid transparent;
+    cursor: pointer;
+    font-size: 14px;
+    line-height: 1.2;
+    white-space: nowrap;
+    text-overflow: ellipsis;
+    overflow: hidden;
+}
+
+.chat-item:hover {
+    border-color: #334155;
+    background: #020617;
+}
+
+.chat-item.active {
+    border-color: #60a5fa;
+    background: #020617;
+}
+
+/* Sidebar collapsed (Option B) */
+
+.sidebar-collapsed {
+    transform: translateX(-100%);
+    position: fixed;
+    top: 0;
+    left: 0;
+    height: 100vh;
+}
+
+.sidebar-open {
+    transform: translateX(0);
+}
+
+/* Main content */
+
+.main-content {
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+    background: radial-gradient(circle at top, #1e293b 0, #020617 40%);
+}
+
+.main-expanded {
+    width: 100%;
+}
+
+/* Topbar */
+
+.topbar {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 8px 14px;
+    border-bottom: 1px solid #111827;
+    background: rgba(15, 23, 42, 0.92);
+    backdrop-filter: blur(8px);
+}
+
+.topbar-left {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+}
+
+.app-name {
+    font-weight: 600;
+    font-size: 15px;
+    color: #e5e7eb;
+}
+
+.topbar-right {
+    display: flex;
+    gap: 8px;
+}
+
+/* Chat area */
+
+.chat-container {
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+    padding: 12px;
+}
+
+.messages {
+    flex: 1;
+    overflow-y: auto;
+    padding-right: 6px;
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+}
+
+.message {
+    max-width: 75%;
+    padding: 8px 10px;
+    border-radius: 10px;
+    font-size: 14px;
+    line-height: 1.4;
+    word-wrap: break-word;
+    white-space: pre-wrap;
+}
+
+.message-user {
+    margin-left: auto;
+    background: #1d4ed8;
+    color: white;
+    border-bottom-right-radius: 2px;
+}
+
+.message-assistant {
+    margin-right: auto;
+    background: #020617;
+    border: 1px solid #1e293b;
+    border-bottom-left-radius: 2px;
+}
+
+/* Input area */
+
+.chat-input-area {
+    display: flex;
+    align-items: flex-end;
+    gap: 8px;
+    padding: 8px 10px;
+    border-radius: 12px;
+    background: #020617;
+    border: 1px solid #1f2937;
+}
+
+#userInput {
+    flex: 1;
+    resize: none;
+    border: none;
+    outline: none;
+    padding: 6px 8px;
+    background: transparent;
+    color: #f9fafb;
+    font-size: 14px;
+}
+
+#userInput::placeholder {
+    color: #6b7280;
+}
+
+/* Buttons */
+
+.primary-btn,
+.secondary-btn,
+.icon-button {
+    border-radius: 8px;
+    border: 1px solid transparent;
+    padding: 6px 10px;
+    font-size: 13px;
+    cursor: pointer;
+    background: #1d4ed8;
+    color: white;
+}
+
+.primary-btn {
+    background: #1d4ed8;
+    border-color: #1d4ed8;
+}
+
+.primary-btn:hover {
+    background: #2563eb;
+}
+
+.secondary-btn {
+    background: #020617;
+    border-color: #1f2937;
+    color: #e5e7eb;
+}
+
+.secondary-btn:hover {
+    background: #020617;
+    border-color: #374151;
+}
+
+.icon-button {
+    background: transparent;
+    border-color: transparent;
+    color: #9ca3af;
+    padding: 4px 6px;
+    font-size: 18px;
+}
+
+.icon-button:hover {
+    background: #020617;
+    border-color: #1f2937;
+}
+
+.full-width {
+    width: 100%;
+    margin-bottom: 10px;
+}
+
+/* Responsive */
+
+@media (min-width: 900px) {
+    /* On wider screens we keep sidebar visible by default */
+    .sidebar {
+        position: relative;
+        transform: translateX(0);
+    }
+
+    .sidebar-collapsed {
+        transform: translateX(0);
+    }
+
+    .main-content {
+        width: calc(100% - 260px);
+    }
+}

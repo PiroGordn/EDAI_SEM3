@@ -1,0 +1,60 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>AI Chat</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+<div class="app-root">
+
+    <!-- Collapsible sidebar -->
+    <aside id="sidebar" class="sidebar sidebar-collapsed">
+        <div class="sidebar-header">
+            <div class="sidebar-title">Chats</div>
+            <button id="closeSidebarBtn" class="icon-button" aria-label="Close sidebar">&times;</button>
+        </div>
+
+        <button id="newChatBtn" class="primary-btn full-width">+ New Chat</button>
+
+        <div id="chatList" class="chat-list">
+            <!-- chats injected by JS -->
+        </div>
+    </aside>
+
+    <!-- Main content -->
+    <div id="mainContent" class="main-content main-expanded">
+
+        <header class="topbar">
+            <div class="topbar-left">
+                <button id="toggleSidebarBtn" class="icon-button" aria-label="Toggle sidebar">☰</button>
+                <span class="app-name">AI Chat</span>
+            </div>
+            <div class="topbar-right">
+                <button id="uploadPdfBtn" class="secondary-btn">Upload PDF</button>
+                <button id="logoutBtn" class="secondary-btn">Logout</button>
+            </div>
+        </header>
+
+        <main class="chat-container">
+            <div id="messages" class="messages">
+                <!-- messages injected by JS -->
+            </div>
+
+            <form id="chatForm" class="chat-input-area">
+                <textarea id="userInput"
+                          placeholder="Ask anything..."
+                          rows="1"
+                          required></textarea>
+                <button type="submit" class="primary-btn">Send</button>
+            </form>
+        </main>
+    </div>
+
+    <!-- Hidden file input for PDFs -->
+    <input type="file" id="pdfInput" accept="application/pdf" style="display: none;">
+</div>
+
+<script src="chat.js"></script>
+</body>
+</html>

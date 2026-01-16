@@ -1,0 +1,42 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Resume Templates</title>
+    <link rel="stylesheet" href="/static/restemplates.css">
+</head>
+
+<body>
+
+<!-- TOP BAR -->
+<div id="topBar">
+    <button onclick="window.location.href='/dashboard'" class="back-btn">← Back</button>
+    <h2>Resume Templates</h2>
+</div>
+
+<!-- SEARCH BAR -->
+<div id="searchBarContainer">
+    <input id="searchInput" placeholder="Search templates…">
+</div>
+
+<!-- TEMPLATES GRID -->
+<div id="templatesGrid">
+    {% for t in templates %}
+    <div class="template-card" data-title="{{ t.title }}">
+        
+        <img src="{{ t.preview }}" class="template-preview">
+
+        <h3>{{ t.title }}</h3>
+
+        <a href="{{ t.link }}" target="_blank" class="view-btn">
+            Open Template
+        </a>
+
+    </div>
+    {% endfor %}
+</div>
+
+<script src="/static/restemplates.js"></script>
+
+</body>
+</html>

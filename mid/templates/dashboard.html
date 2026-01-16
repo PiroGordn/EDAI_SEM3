@@ -1,0 +1,109 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8">
+  <title>Dashboard</title>
+
+  <link rel="stylesheet" href="/static/dashboard.css">
+
+  <!-- Expose login state to JS -->
+  <script>
+    window.USER_ID = "{{ session.get('user_id') or '' }}";
+    window.GUEST_MODE = "{{ 'true' if session.get('guest') else 'false' }}";
+  </script>
+
+  <!-- Libraries for PDF + markdown -->
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js"></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/html2canvas/1.4.1/html2canvas.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/marked/marked.min.js"></script>
+</head>
+
+<body>
+
+  <!-- TOP BAR -->
+  <div id="topBar">
+    {% if session.get("user_id") %}
+    <button id="logoutBtn" class="logout-btn">Logout</button>
+    {% else %}
+    <button id="loginBtn" class="login-btn">Login</button>
+    {% endif %}
+  </div>
+
+  <!-- MAIN LAYOUT: sidebar + scanner + chat -->
+  <div class="layout-container">
+
+    <!-- SIDEBAR -->
+    <div id="sidebar">
+      <div id="sidebarHeader">
+        <h3 style="margin:0; font-size:16px;">Your Chats</h3>
+        <button id="newChatBtn" style="padding:4px 8px; border-radius:4px; border:none; cursor:pointer;">+ New</button>
+      </div>
+      <div id="chatList"></div>
+    </div>
+
+    <!-- RESUME SCANNER PANEL -->
+    <div class="scanner-container">
+      <h2>Resume Scanner</h2>
+
+      <div id="uploadBox">
+        <p>Click or drag a PDF here</p>
+        <input type="file" id="resumeInput" accept="application/pdf" hidden>
+        <p id="fileName"></p>
+      </div>
+
+      <div>
+        <button id="scanBtn">Scan Resume</button>
+        <button id="clearBtn">Clear</button>
+      </div>
+
+      <div class="progress-bar-bg">
+        <div id="progressBar"></div>
+      </div>
+
+      <!-- SCROLLABLE REPORT CARD (donut + text) -->
+      <div id="analysisContainer">
+
+        <!-- Donut sits at top of scrollable card and scrolls with it -->
+        <div id="scoreSection">
+          <div class="donut-wrapper">
+            <svg width="180" height="180" viewBox="0 0 240 240">
+              <circle class="donut-bg" cx="120" cy="120" r="100" stroke="#e5e5e5" stroke-width="20" fill="transparent" />
+              <circle class="donut-segment" cx="120" cy="120" r="100"
+                stroke-width="20" fill="transparent"
+                stroke-linecap="round" stroke-dasharray="628" stroke-dashoffset="628"
+                transform="rotate(-90 120 120)" />
+            </svg>
+            <div id="scoreValue">0%</div>
+          </div>
+        </div>
+
+        <!-- Text box with its own scrollbar -->
+        <div id="analysisResult">
+          <p>Upload & scan a resume to see AI feedback here.</p>
+        </div>
+
+      </div>
+
+      <!-- Download button stays below the scroll card -->
+      <button id="downloadPdfBtn">Download PDF</button>
+    </div>
+
+    <!-- CHAT PANEL -->
+    <div class="chat-container">
+      <h2>AI Resume Assistant</h2>
+
+      <div id="messages"></div>
+
+      <div id="chatInputBox">
+        <input id="chatMessage" placeholder="Ask something about your resume…">
+        <button id="chatSend">Send</button>
+      </div>
+    </div>
+
+  </div>
+
+  <script src="/static/dashboard.js"></script>
+</body>
+
+</html>
